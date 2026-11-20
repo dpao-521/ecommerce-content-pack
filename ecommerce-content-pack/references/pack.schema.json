@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["merchant", "month", "facts", "research", "research_notes", "pending", "entries", "auxiliary"],
+  "properties": {
+    "merchant": {"type": "string"},
+    "month": {"type": "string", "description": "排期月份，YYYY-MM。"},
+    "facts": {"type": "array", "items": {"type": "string"}},
+    "research": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "source", "observed_on", "metrics", "finding"],
+        "properties": {
+          "platform": {"$ref": "#/$defs/platform"},
+          "source": {"type": "string", "description": "公开页面或可见搜索摘要的链接，或用户资料出处。"},
+          "observed_on": {"type": "string", "description": "查看日期，YYYY-MM-DD。"},
+          "metrics": {"type": "string", "description": "可见的互动及其口径，或说明不可见。"},
+          "finding": {"type": "string"}
+        }
+      }
+    },
+    "research_notes": {"type": "array", "items": {"type": "string"}},
+    "pending": {"type": "array", "items": {"type": "string"}},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "date", "platform", "product", "format", "title", "status", "body"],
+        "properties": {
+          "id": {"type": "string", "description": "固定编号，如 item-01。已有编号时沿用。"},
+          "date": {"type": "string", "description": "发布日期，YYYY-MM-DD。"},
+          "platform": {"$ref": "#/$defs/platform"},
+          "product": {"type": "string"},
+          "format": {"type": "string"},
+          "title": {"type": "string"},
+          "status": {"$ref": "#/$defs/status"},
+          "body": {"type": "string", "description": "可交付的 Markdown 成稿。视频包含逐镜时间。"}
+        }
+      }
+    },
+    "auxiliary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "status", "body"],
+        "properties": {
+          "title": {"type": "string"},
+          "status": {"$ref": "#/$defs/status"},
+          "body": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "platform": {"type": "string", "enum": ["抖音", "美团", "小红书", "淘宝"]},
+    "status": {"type": "string", "enum": ["待确认", "待制作", "可发布"]}
+  }
+}
